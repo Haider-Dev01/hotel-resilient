@@ -1,0 +1,11 @@
+services:
+  postgres-hotel:
+    image: postgres:16-alpine
+    container_name: hotel_resilient_db
+    environment:
+      POSTGRES_DB: hotel_resilient_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+    ports:
+      - "5433:5432"
+    restart: always
