@@ -1,5 +1,5 @@
 services:
-  postgres-hotel:
+  hotel-resilient-db:
     image: postgres:16-alpine
     container_name: hotel_resilient_db
     environment:
@@ -8,4 +8,40 @@ services:
       POSTGRES_PASSWORD: password123
     ports:
       - "5433:5432"
-    restart: always
+    volumes:
+      - hotel_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d hotel_resilient_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  hotel-resilient-app:
+    build: .
+    container_name: hotel_resilient_app
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://hotel-resilient-db:5432/hotel_resilient_db
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: password123
+      PAIEMENT_BASE_URL: http://payment-service:8083
+    depends_on:
+      hotel-resilient-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8084/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    restart: unless-stopped
+    networks: [default, soa-network]
+
+volumes:
+  hotel_data:
+
+networks:
+  soa-network:
+    external: true
