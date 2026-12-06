@@ -1,1 +1,0 @@
-{"timestamp":"2026-12-01T16:40:55.461+00:00","status":400,"error":"Bad Request","message":"JSON parse error: Unexpected character ('n' (code 110)): was expecting double-quote to start field name","path":"/api/chambres"}

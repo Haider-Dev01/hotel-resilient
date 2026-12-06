@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/erreurs")
-@Tag(name = "Journal", description = "Consultation et vidage du journal d'erreurs (exclu des pannes simulées en Phase 7)")
+@Tag(name = "Journal", description = "Consultation et vidage du journal d'erreurs (exclu des pannes simulées)")
 public class JournalController {
 
     private final JournalService journalService;

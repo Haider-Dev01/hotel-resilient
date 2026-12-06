@@ -28,7 +28,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/reservations")
-@Tag(name = "Réservations", description = "CRUD, confirmation locale, annulation et machine à états")
+@Tag(name = "Réservations", description = "CRUD, confirmation avec paiement, annulation avec remboursement et machine à états")
 public class ReservationController {
 
     private final ReservationService reservationService;
